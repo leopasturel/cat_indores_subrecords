@@ -15,6 +15,7 @@ df_items = pd.DataFrame(data_items)
 df_main = pd.DataFrame(data_main)
 
 
+
 template_link_item = '''
                <gmd:onLine>
                   <gmd:CI_OnlineResource>
