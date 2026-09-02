@@ -1,0 +1,9 @@
+Pipeline:
+
+Pre-clean tables.
+
+Run Prepare_tables.py (local)
+
+Copy-Paste from local to ada : TaraOceans_Leg_Recomputed.tsv, TaraOceans_Leg_ToEnrich.csv, TaraOceans_Station_Recomputed.tsv, TaraOceans_Station_ToEnrich.csv
+
+Run image_generation.py to enrich data + create images

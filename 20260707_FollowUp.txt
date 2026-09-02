@@ -1,0 +1,35 @@
+20260707_FollowUp
+
+TaraOceans_Leg.tsv :
+	- Change column names to remove spaces and normalize them
+	- 'stations_list'
+	 	- Change 'TARA, 065, TARA, 066' to 'TARA_065, TARA_066'
+	 	- Change 'TARA-167' to 'TARA_167'
+	 	- Change 'TARA_045,TARA_046' to 'TARA_045, TARA_046'
+	- 'locality_from_port' and 'locality_to_port'
+		- Change 'SharmElSheikh' to 'Charm el-Cheikh'
+			'StBrandon' to 'Saint Brandon'
+			'PortLouis' to 'Port Louis'
+			'Taiohae harbour' to 'Taiohae'
+			'CapeTown' to 'Cape Town'
+			'Athens' to 'Athenes'
+			
+			'Valparaiso' to 'Valparaíso'
+			'Quebec' to 'Quebec City'
+			
+			
+			'Rio de Janiero' to 'Rio de Janeiro'
+			'Ascencion' to 'Ascension'
+			'Alexandria' to 'Alexandria, Egypt'
+			'StDenis' to 'Saint Denis, Reunion'
+			'Panama City' to 'Panamá City'
+			
+
+ 	
+-> Run prepare_tables.py to create :
+	- TaraOceans_Leg_Recomputed.tsv
+		- Change lat/long for ports through geopy.geocoders.
+		- Retrieve min/max lat/long from event table.
+	- TaraOceans_Leg_ToEnrich.tsv
+		- A table ready to enrich with extended area around leg (+/- 1° around min/max lat/long)
+		- date_min and date_max are set to the same since they are for bathymetry so date won't change nothing.st
