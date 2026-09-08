@@ -5,6 +5,7 @@
 
 import pandas as pd
 import time
+import requests
 from datetime import datetime, timezone
 from geopy.geocoders import Nominatim
 from shapely.geometry import box
@@ -44,6 +45,7 @@ def check_if_exists(df: pd.DataFrame, value: any, column_name: str) -> tuple[int
         index = len(df)
 
     return index, new_entry
+
 
 #########################################
 #### Useful in prepare_tables script ####
@@ -161,6 +163,35 @@ def get_city_location(file_path: str, df_with_cities: pd.DataFrame, agent_name: 
 
     # Save city location
     df_cities.to_csv(file_path, sep='\t', index=False)
+
+
+
+def project_has_images(project_id: int, fromdate: str, todate: str) -> bool:
+    """
+    Check if a project has images in the given date range.
+    Input:
+        - project_id: int, the project ID
+        - fromdate: str, the start date in 'YYYY-MM-DD' format
+        - todate: str, the end date in 'YYYY-MM-DD' format
+    Output:
+        - bool, True if the project has images in the date range, False otherwise
+
+    Example:
+    projects = [
+        (397, "2009-11-21", "2009-11-21"),
+        (412, "2009-11-21", "2009-11-21"),
+    ]
+
+    for pid, fd, td in projects:
+        print(pid, fd, td, "->", "HAS images" if project_has_images(pid, fd, td) else "no images")
+
+    """
+    url = f"https://ecotaxa.obs-vlfr.fr/api/object_set/{project_id}/query"
+    params = {"fields": "obj.objid", "window_size": 1}
+    body = {"fromdate": fromdate, "todate": todate}
+    data = requests.post(url, params=params, json=body, timeout=30).json()
+
+    return len(data["object_ids"]) > 0
 
 
 
@@ -309,10 +340,14 @@ def find_sea_areas(min_lat: float, max_lat: float, min_lon: float, max_lon: floa
 
 
 def access_nested_value_by_path(nested_dictionnary, key_path):
-    for k in key_path:
-        nested_dictionnary = nested_dictionnary[k]
-    return nested_dictionnary
-
+    try:
+        for k in key_path:
+            nested_dictionnary = nested_dictionnary[k]
+        else:
+            return nested_dictionnary
+    
+    except (KeyError, TypeError) as error:
+        print('Warning! Error in access_nested_value_by_path:', error)
 
 
 def create_table_main():

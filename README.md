@@ -1,2 +1,2 @@
 # cat_indores_subrecords
-Use the GeoNetwork API and Google sheet API to retrieve data from google sheets, turn them into XML and then into subrecords in Cat.InDoRES. 
+Turn Tara data into XML that can be read by the GeoNetwork API to send them as subrecords in Cat.InDoRES. 
